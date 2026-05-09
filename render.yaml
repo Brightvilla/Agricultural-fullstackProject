@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: agritech-backend
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: agritech-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: OPENWEATHER_API_KEY
+        sync: false
+
+  - type: web
+    name: agritech-frontend
+    env: docker
+    dockerfilePath: ./frontend/Dockerfile
+
+databases:
+  - name: agritech-db
+    databaseName: agritech
+    user: agri

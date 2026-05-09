@@ -1,0 +1,12 @@
+Flask
+Flask-Cors
+Flask-JWT-Extended
+Flask-SQLAlchemy
+psycopg2-binary
+bcrypt
+alembic
+requests
+pandas
+scikit-learn
+numpy
+joblib
